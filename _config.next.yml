@@ -53,17 +53,9 @@ symbols_count_time:
 busuanzi_count:
   enable: true
 
-comments:
-  style: tabs
-  active: utterances
-  storage: true
-  lazyload: false
-
-utterances:
-  enable: true
-  repo: viphzz/viphzz.github.io
-  issue_term: pathname
-  theme: github-light
+# 评论功能已关闭
+# comments:
+#   active:
 
 footer:
   since: 2026
