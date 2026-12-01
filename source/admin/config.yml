@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: viphzz/viphzz.github.io
+  branch: main
+
+# Hexo 会把 source/images 发布为 /images
+media_folder: /source/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: /source/_posts
+    slug: "{{slug}}"
+    format: yaml-frontmatter
+    table_columns: [title, date]
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - label: 发布日期
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD HH:mm:ss
+        default: "{{now}}"
+        required: false
+      - { label: 分类, name: categories, widget: list, required: false }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 正文, name: body, widget: markdown, required: false }
+
+  - name: pages
+    label: 页面
+    files:
+      - name: about
+        label: 关于页
+        file: /source/about/index.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - label: 日期
+            name: date
+            widget: datetime
+            format: YYYY-MM-DD HH:mm:ss
+            required: false
+          - { label: 正文, name: body, widget: markdown, required: false }
