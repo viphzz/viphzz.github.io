@@ -1,9 +1,7 @@
 ---
 title: 关于
-layout: page
 date: 2026-12-01 21:59:00
+layout: page
 ---
 
-这里是关于页面。
-
-改成你自己的介绍即可。
+email：viphzz07@163.com
