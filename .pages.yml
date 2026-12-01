@@ -1,0 +1,54 @@
+media:
+  input: source/images
+  output: /images
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: source/_posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: description
+        label: 摘要
+        type: text
+      - name: cover
+        label: 封面图
+        type: image
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: about
+    label: 关于页
+    type: file
+    path: source/about/index.md
+    fields:
+      - name: title
+        label: 标题
+        type: string
+      - name: date
+        label: 日期
+        type: date
+      - name: body
+        label: 正文
+        type: rich-text
+
+settings:
+  content:
+    merge: true
