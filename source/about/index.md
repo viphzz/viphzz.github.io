@@ -6,4 +6,4 @@ layout: page
 
 # 微信：huozz123
 
-<figure><a href="3"><img src="/images/wx.jpg" alt="111" title="111222"></a><figcaption>5435</figcaption></figure>
+![](/images/wx.jpg)
