@@ -16,9 +16,6 @@ content:
       - name: date
         label: 发布日期
         type: date
-        options:
-          time: true
-          format: "yyyy-MM-dd HH:mm:ss"
       - name: categories
         label: 分类
         type: string
@@ -48,9 +45,6 @@ content:
       - name: date
         label: 日期
         type: date
-        options:
-          time: true
-          format: "yyyy-MM-dd HH:mm:ss"
       - name: body
         label: 正文
         type: rich-text
