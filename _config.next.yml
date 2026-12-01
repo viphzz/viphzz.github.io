@@ -24,6 +24,15 @@ avatar:
   rounded: true
   rotated: false
 
+social:
+  GitHub: https://github.com/viphzz || fab fa-github
+  E-Mail: mailto:viphzz07@163.com || fa fa-envelope
+
+social_icons:
+  enable: true
+  icons_only: false
+  transition: false
+
 toc:
   enable: true
   number: true
