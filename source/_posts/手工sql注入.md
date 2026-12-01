@@ -5,7 +5,7 @@ categories:
   - Web安全
 tags:
   - sql注入
-description: ''
+description: sql注入
 ---
 
 ### mysql中常用的系统表
