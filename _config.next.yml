@@ -33,7 +33,7 @@ symbols_count_time:
   item_text_total: true
 
 busuanzi_count:
-  enable: false
+  enable: true
 
 comments:
   active:
