@@ -25,8 +25,22 @@ collections:
         format: YYYY-MM-DD HH:mm:ss
         default: "{{now}}"
         required: false
-      - { label: 分类, name: categories, widget: list, required: false }
-      - { label: 标签, name: tags, widget: list, required: false }
+      - label: 分类
+        name: categories
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - AI
+          - xixi1
+      - label: 标签
+        name: tags
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - 破甲
+          - '111'
       - { label: 摘要, name: description, widget: text, required: false }
       - { label: 正文, name: body, widget: markdown, required: false }
 
