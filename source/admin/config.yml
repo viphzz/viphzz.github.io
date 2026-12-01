@@ -25,24 +25,45 @@ collections:
         format: YYYY-MM-DD HH:mm:ss
         default: "{{now}}"
         required: false
+      # relation 多选：勾选已有项，或点「新增分类/标签」现场创建，保存后自动进列表
       - label: 分类
         name: categories
-        widget: select
+        widget: relation
+        collection: categories
         multiple: true
         required: false
-        options:
-          - AI
-          - xixi1
+        value_field: title
+        display_fields: [title]
+        search_fields: [title]
       - label: 标签
         name: tags
-        widget: select
+        widget: relation
+        collection: tags
         multiple: true
         required: false
-        options:
-          - 破甲
-          - '111'
+        value_field: title
+        display_fields: [title]
+        search_fields: [title]
       - { label: 摘要, name: description, widget: text, required: false }
       - { label: 正文, name: body, widget: markdown, required: false }
+
+  # 分类库：每个分类一个条目，新增后所有文章都能勾选
+  - name: categories
+    label: 分类库
+    label_singular: 分类
+    folder: /_data/taxonomy/categories
+    format: yaml-frontmatter
+    fields:
+      - { label: 分类名, name: title, widget: string }
+
+  # 标签库：每个标签一个条目，新增后所有文章都能勾选
+  - name: tags
+    label: 标签库
+    label_singular: 标签
+    folder: /_data/taxonomy/tags
+    format: yaml-frontmatter
+    fields:
+      - { label: 标签名, name: title, widget: string }
 
   - name: pages
     label: 页面
