@@ -2,7 +2,7 @@
 # 文档: https://theme-next.js.org/docs/
 
 scheme: Pisces
-darkmode: true
+darkmode: false
 
 menu:
   home: / || fa fa-home
