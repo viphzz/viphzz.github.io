@@ -20,7 +20,7 @@ sidebar:
   display: post
 
 avatar:
-  url:
+  url: https://avatars.githubusercontent.com/u/75129665?v=4
   rounded: true
   rotated: false
 
@@ -36,7 +36,16 @@ busuanzi_count:
   enable: true
 
 comments:
-  active:
+  style: tabs
+  active: utterances
+  storage: true
+  lazyload: false
+
+utterances:
+  enable: true
+  repo: viphzz/viphzz.github.io
+  issue_term: pathname
+  theme: github-light
 
 footer:
   since: 2026
