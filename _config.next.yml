@@ -1,7 +1,7 @@
 # NexT 主题配置
 # 文档: https://theme-next.js.org/docs/
 
-scheme: Pisces
+scheme: Gemini
 darkmode: false
 
 menu:
@@ -27,6 +27,24 @@ avatar:
 toc:
   enable: true
   number: true
+
+codeblock:
+  copy_button:
+    enable: true
+    style: mac
+
+back2top:
+  enable: true
+  sidebar: true
+  scrollpercent: true
+
+fancybox: true
+
+local_search:
+  enable: true
+  top_n_per_article: 1
+  unescape: false
+  preload: false
 
 symbols_count_time:
   separated_meta: true
