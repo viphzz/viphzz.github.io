@@ -70,7 +70,7 @@ description: XSS靶场演练
 
 原来是onclick被过滤成o_nclick了
 
-需要使用a标签的JavaScript伪协议实现href属性支持**`javascript:`**伪协议，后面的代码会被当成JavaScript来执行。注意这里还需要闭合input标签。
+需要使用a标签的JavaScript伪协议实现href属性支持\*\*`javascript:`\*\*伪协议，后面的代码会被当成JavaScript来执行。注意这里还需要闭合input标签。
 
 点击xxx即可过关。
 
@@ -122,6 +122,6 @@ script和href等关键字直接被过滤为空，并且没有进行反复过滤�
 <script>alert('xss')</script>&t_sort=" type="text" onclick="alert('xss')
 ```
 
-
-
 额...累了，告一段落
+
+后续看[https://www.cnblogs.com/L00kback/p/17552275.html](https://www.cnblogs.com/L00kback/p/17552275.html)
