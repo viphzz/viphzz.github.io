@@ -1,197 +1,279 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>qbing888 · 导航</title>
-  <meta name="description" content="个人网址导航">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
-  <style>
-    :root {
-      --bg: #f5f6fa;
-      --card: #ffffff;
-      --text: #2d3436;
-      --text-sub: #7a8288;
-      --border: #e8eaf0;
-      --shadow: 0 4px 20px rgba(0,0,0,.06);
-      --shadow-hover: 0 10px 32px rgba(0,0,0,.12);
-      --accent: #6c5ce7;
-      --chip: #ffffff;
-    }
-    [data-theme="dark"] {
-      --bg: #12141a;
-      --card: #1c1f27;
-      --text: #e8eaed;
-      --text-sub: #9aa0a6;
-      --border: #2b2f3a;
-      --shadow: 0 4px 20px rgba(0,0,0,.3);
-      --shadow-hover: 0 10px 32px rgba(0,0,0,.5);
-      --chip: #1c1f27;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background .3s, color .3s;
-      min-height: 100vh;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
-
-    header { padding: 48px 0 28px; text-align: center; position: relative; }
-    h1 { font-size: 30px; font-weight: 700; letter-spacing: -.5px; }
-    h1 .dot { color: var(--accent); }
-    .sub { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
-
-    .theme-btn {
-      position: absolute; top: 44px; right: 4px;
-      width: 40px; height: 40px; border: 1px solid var(--border);
-      background: var(--card); border-radius: 12px; cursor: pointer;
-      font-size: 18px; display: grid; place-items: center;
-      box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s;
-    }
-    .theme-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-
-    .search-box {
-      position: relative; max-width: 520px; margin: 24px auto 0;
-    }
-    .search-box input {
-      width: 100%; padding: 13px 18px 13px 44px; font-size: 15px;
-      border: 1px solid var(--border); border-radius: 14px;
-      background: var(--card); color: var(--text);
-      box-shadow: var(--shadow); outline: none;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(108,92,231,.12); }
-    .search-box .ico { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-sub); font-size: 16px; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 8px; }
-    .chip {
-      padding: 7px 16px; font-size: 13px; border: 1px solid var(--border);
-      background: var(--chip); color: var(--text-sub); border-radius: 20px;
-      cursor: pointer; transition: all .2s; user-select: none;
-    }
-    .chip:hover { border-color: var(--accent); color: var(--accent); }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    section { margin-top: 36px; scroll-margin-top: 20px; }
-    .sec-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 650; margin-bottom: 16px; }
-    .sec-title .badge { font-size: 13px; color: var(--text-sub); font-weight: 400; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-    .card {
-      display: flex; align-items: center; gap: 13px;
-      padding: 16px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; text-decoration: none; color: inherit;
-      box-shadow: var(--shadow);
-      transition: transform .2s, box-shadow .2s, border-color .2s;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
-    .card .logo {
-      flex: 0 0 44px; height: 44px; border-radius: 12px;
-      display: grid; place-items: center; font-size: 22px; color: #fff;
-      background: var(--accent);
-    }
-    .card .meta { min-width: 0; }
-    .card .name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card .desc { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .card.hide, section.hide { display: none; }
-
-    .empty { text-align: center; color: var(--text-sub); padding: 60px 0; font-size: 15px; }
-    footer { text-align: center; color: var(--text-sub); font-size: 12px; margin-top: 50px; }
-  </style>
+  <meta name="description" content="QBING 个人导航站，汇集发卡网与 AI 中转站，一键抵达我的数字业务。">
+  <meta name="theme-color" content="#070a12">
+  <meta property="og:title" content="QBING · 个人数字导航">
+  <meta property="og:description" content="一个入口，连接数字好物与 AI 创造力。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qbing888.com">
+  <title>QBING · 个人数字导航</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("qbing-theme");
+        document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="links.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>🧭 qbing888<span class="dot">.</span>导航</h1>
-      <p class="sub">常用网址，一站直达</p>
-      <button class="theme-btn" id="themeBtn" title="切换主题">🌙</button>
-      <div class="search-box">
-        <span class="ico">🔎</span>
-        <input type="text" id="search" placeholder="搜索名称、描述或网址…" autocomplete="off">
-      </div>
-      <div class="chips" id="chips"></div>
-    </header>
-    <main id="main"></main>
-    <footer>© <span id="year"></span> qbing888.com</footer>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--cyan"></span>
+    <span class="ambient-orb ambient-orb--violet"></span>
+    <span class="ambient-grid"></span>
+    <span class="ambient-noise"></span>
   </div>
 
-  <script src="links.js"></script>
-  <script>
-    const data = window.NAV_DATA || [];
-    const main = document.getElementById('main');
-    const chips = document.getElementById('chips');
-    const search = document.getElementById('search');
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M7 7h10v10"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24">
+      <path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4L12 3Z"/><path d="m18.5 14 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6ZM5 14l.7 2.3L8 17l-2.3.7L5 20l-.7-2.3L2 17l2.3-.7L5 14Z"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path d="M15 22v-3.9c.04-1-.35-1.96-1.1-2.6 3.6-.4 5.1-1.8 5.1-5.2 0-1.1-.4-2.2-1-3.1.3-.9.4-1.9.1-2.9 0 0-1.1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.2 4 5.1 4.3 5.1 4.3c-.3 1-.2 2 .1 2.9a4.6 4.6 0 0 0-1 3.1c0 3.4 1.5 4.8 5.1 5.2A3.7 3.7 0 0 0 8 18.1V22"/><path d="M8 19c-3 .9-3-1.5-4-2"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+    </symbol>
+    <symbol id="icon-command" viewBox="0 0 24 24">
+      <path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6Z"/>
+    </symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24">
+      <path d="m8 9-3 3 3 3m8-6 3 3-3 3m-2-9-4 12"/>
+    </symbol>
+  </svg>
 
-    // 主题
-    const saved = localStorage.getItem('nav-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setTheme(saved || (prefersDark ? 'dark' : 'light'));
-    document.getElementById('themeBtn').onclick = () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      setTheme(cur === 'dark' ? 'light' : 'dark');
-    };
-    function setTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('nav-theme', t);
-      document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
-    }
+  <div class="site-shell">
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#top" aria-label="QBING 首页">
+        <span class="brand-mark" aria-hidden="true"><span>Q</span></span>
+        <span class="brand-copy">QBING<small>PERSONAL HUB</small></span>
+      </a>
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#services">我的业务</a>
+        <a href="#navigation">快速导航</a>
+        <a href="#contact">联系我</a>
+      </nav>
 
-    // 渲染分类筛选
-    let activeCat = 'all';
-    chips.innerHTML = `<div class="chip active" data-cat="all">全部</div>` +
-      data.map(g => `<div class="chip" data-cat="${g.category}">${g.icon || ''} ${g.category}</div>`).join('');
-    chips.addEventListener('click', e => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      activeCat = chip.dataset.cat;
-      chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
-      filter();
-    });
+      <div class="header-actions">
+        <span class="header-note"><i></i> 保持好奇，持续创造</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换至浅色主题" title="切换主题">
+          <svg class="icon theme-icon theme-icon--moon"><use href="#icon-moon"></use></svg>
+          <svg class="icon theme-icon theme-icon--sun"><use href="#icon-sun"></use></svg>
+        </button>
+      </div>
+    </header>
 
-    // 渲染卡片
-    main.innerHTML = data.map(g => `
-      <section data-cat="${g.category}">
-        <div class="sec-title">${g.icon || '🔗'} ${g.category} <span class="badge">${g.links.length}</span></div>
-        <div class="grid">
-          ${g.links.map(l => `
-            <a class="card" href="${l.url}" target="_blank" rel="noopener"
-               data-text="${(l.name + ' ' + l.desc + ' ' + l.url).toLowerCase()}">
-              <span class="logo" style="background:${l.color || 'var(--accent)'}">${l.icon || '🔗'}</span>
-              <span class="meta">
-                <span class="name">${l.name}</span>
-                <div class="desc">${l.desc || l.url}</div>
-              </span>
-            </a>`).join('')}
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="heroTitle">
+        <div class="hero-copy reveal is-visible">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>WELCOME TO MY DIGITAL HUB</span>
+          </div>
+          <h1 id="heroTitle" aria-label="一个入口，连接数字好物与 AI 创造力。">
+            一个入口，<br>
+            连接<span class="gradient-text" id="typedWord" aria-hidden="true">数字好物。</span><span class="type-cursor" aria-hidden="true"></span>
+          </h1>
+          <p class="hero-description">这里是我的个人服务导航。无论是数字商品选购，还是 AI 接口服务，都可以从这里一键抵达。</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#services">
+              探索我的业务
+              <svg class="icon"><use href="#icon-arrow-right"></use></svg>
+            </a>
+            <button class="button button--ghost" id="heroSearch" type="button">
+              快速导航
+              <kbd>/</kbd>
+            </button>
+          </div>
+          <div class="hero-stats" aria-label="网站概览">
+            <div><strong>02</strong><span>核心业务</span></div>
+            <i></i>
+            <div><strong>01</strong><span>统一入口</span></div>
+            <i></i>
+            <div><strong>∞</strong><span>探索可能</span></div>
+          </div>
         </div>
-      </section>`).join('');
 
-    // 搜索 + 分类过滤
-    function filter() {
-      const q = search.value.trim().toLowerCase();
-      let total = 0;
-      document.querySelectorAll('section').forEach(sec => {
-        const catOk = activeCat === 'all' || sec.dataset.cat === activeCat;
-        let shown = 0;
-        sec.querySelectorAll('.card').forEach(card => {
-          const ok = catOk && (!q || card.dataset.text.includes(q));
-          card.classList.toggle('hide', !ok);
-          if (ok) shown++;
-        });
-        sec.classList.toggle('hide', shown === 0);
-        total += shown;
-      });
-      const old = document.getElementById('empty');
-      if (old) old.remove();
-      if (total === 0) {
-        main.insertAdjacentHTML('beforeend', '<div class="empty" id="empty">没有匹配的链接 🙃</div>');
-      }
-    }
-    search.addEventListener('input', filter);
-  </script>
+        <div class="hero-visual reveal is-visible" id="heroVisual" aria-label="发卡网与 AI 中转站入口">
+          <div class="orbit-stage" id="orbitStage">
+            <span class="orbit-halo" aria-hidden="true"></span>
+            <span class="orbit-ring orbit-ring--outer" aria-hidden="true"></span>
+            <span class="orbit-ring orbit-ring--middle" aria-hidden="true"></span>
+            <span class="orbit-ring orbit-ring--inner" aria-hidden="true"></span>
+            <span class="orbit-cross orbit-cross--one" aria-hidden="true">+</span>
+            <span class="orbit-cross orbit-cross--two" aria-hidden="true">+</span>
+
+            <a class="orbit-core" href="#services" aria-label="查看我的两项业务">
+              <span class="core-shine"></span>
+              <strong>Q</strong>
+              <small>QBING</small>
+            </a>
+
+            <a class="orbit-node orbit-node--shop" href="https://shop.qbing888.com" target="_blank" rel="noopener noreferrer">
+              <span class="node-icon node-icon--shop"><svg class="icon"><use href="#icon-bag"></use></svg></span>
+              <span><small>DIGITAL STORE</small><strong>QBING 发卡网</strong></span>
+              <svg class="icon node-arrow"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+
+            <a class="orbit-node orbit-node--api" href="https://api.qbing888.com" target="_blank" rel="noopener noreferrer">
+              <span class="node-icon node-icon--api"><svg class="icon"><use href="#icon-sparkles"></use></svg></span>
+              <span><small>AI GATEWAY</small><strong>AI 中转站</strong></span>
+              <svg class="icon node-arrow"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+
+            <span class="visual-label visual-label--top">NAV / 001</span>
+            <span class="visual-label visual-label--bottom"><i></i> SELECT A DESTINATION</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#services" aria-label="向下浏览">
+          <span>SCROLL TO EXPLORE</span>
+          <svg class="icon"><use href="#icon-chevron-down"></use></svg>
+        </a>
+      </section>
+
+      <section class="section services-section" id="services" aria-labelledby="servicesTitle">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker"><span>01</span> / CORE SERVICES</p>
+            <h2 id="servicesTitle">两项业务，<span>各有趣味。</span></h2>
+          </div>
+          <p>从数字商品到人工智能，<br>把认真做的服务放在同一个坐标。</p>
+        </div>
+        <div class="business-grid" id="businessGrid"></div>
+      </section>
+
+      <section class="section navigation-section" id="navigation" aria-labelledby="navigationTitle">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker"><span>02</span> / QUICK ACCESS</p>
+            <h2 id="navigationTitle">下一站，<span>由你选择。</span></h2>
+          </div>
+          <p>搜索名称、简介或域名，<br>也可以按分类快速筛选。</p>
+        </div>
+
+        <div class="nav-toolbar reveal">
+          <label class="search-field" for="navSearch">
+            <svg class="icon"><use href="#icon-search"></use></svg>
+            <input id="navSearch" type="search" placeholder="搜索业务、链接或域名…" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>
+              <svg class="icon"><use href="#icon-x"></use></svg>
+            </button>
+            <kbd>/</kbd>
+          </label>
+          <div class="category-filters" id="categoryFilters" aria-label="链接分类"></div>
+        </div>
+
+        <div class="results-meta reveal">
+          <span id="resultCount">共 0 个目的地</span>
+          <span class="results-line"></span>
+          <span>CLICK &amp; EXPLORE</span>
+        </div>
+
+        <div class="link-grid" id="linkGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-icon"><svg class="icon"><use href="#icon-search"></use></svg></span>
+          <h3>没有找到匹配的目的地</h3>
+          <p>换个关键词试试，或者清空搜索查看全部链接。</p>
+          <button class="button button--ghost" id="resetFilters" type="button">查看全部</button>
+        </div>
+      </section>
+
+      <section class="contact-section reveal" id="contact" aria-labelledby="contactTitle">
+        <div class="contact-decoration" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="contact-copy">
+          <p class="section-kicker"><span>03</span> / SAY HELLO</p>
+          <h2 id="contactTitle">有想法？<br><span>来聊聊。</span></h2>
+          <p>关于项目、合作，或只是一个新奇的想法，<br>都欢迎通过下面的方式找到我。</p>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-link" href="mailto:viphzz07@163.com">
+            <span class="contact-link-icon"><svg class="icon"><use href="#icon-mail"></use></svg></span>
+            <span><small>电子邮箱</small><strong>viphzz07@163.com</strong></span>
+            <svg class="icon"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+          <a class="contact-link" href="https://github.com/viphzz" target="_blank" rel="noopener noreferrer">
+            <span class="contact-link-icon"><svg class="icon"><use href="#icon-github"></use></svg></span>
+            <span><small>代码与项目</small><strong>github.com/viphzz</strong></span>
+            <svg class="icon"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#top"><span>Q</span> QBING</a>
+      <p>© <span id="currentYear"></span> qbing888.com <i>·</i> 把热爱留在互联网上。</p>
+      <a class="back-to-top" href="#top">回到顶部 <svg class="icon"><use href="#icon-arrow-up-right"></use></svg></a>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript-panel">
+      <strong>业务直达：</strong>
+      <a href="https://shop.qbing888.com">QBING 发卡网</a>
+      <a href="https://api.qbing888.com">QBING AI 中转站</a>
+    </div>
+  </noscript>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon"><use href="#icon-check"></use></svg>
+    <span>已复制到剪贴板</span>
+  </div>
 </body>
 </html>

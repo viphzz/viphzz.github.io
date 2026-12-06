@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="background" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#162b39"/>
+      <stop offset="1" stop-color="#211a3d"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="18" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#68eee2"/>
+      <stop offset="0.5" stop-color="#73a9ff"/>
+      <stop offset="1" stop-color="#a894ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#background)" stroke="#68eee2" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="48" cy="15" r="2" fill="#68eee2"/>
+  <text x="31" y="45" text-anchor="middle" fill="url(#letter)" font-family="Arial, sans-serif" font-size="40" font-weight="800">Q</text>
+</svg>

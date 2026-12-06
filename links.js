@@ -1,52 +1,72 @@
-// 导航链接配置：按分类组织，直接改这个文件即可
-// 字段：name 名称 / desc 描述 / url 网址 / icon 图标(emoji) / color 主题色(可选)
-window.NAV_DATA = [
-  {
-    category: "常用",
-    icon: "⭐",
-    links: [
-      { name: "百度", desc: "中文搜索引擎", url: "https://www.baidu.com", icon: "🔍", color: "#2932e1" },
-      { name: "Google", desc: "全球搜索引擎", url: "https://www.google.com", icon: "🌐", color: "#4285f4" },
-      { name: "哔哩哔哩", desc: "视频学习娱乐", url: "https://www.bilibili.com", icon: "📺", color: "#fb7299" },
-      { name: "知乎", desc: "问答社区", url: "https://www.zhihu.com", icon: "💬", color: "#0066ff" }
-    ]
-  },
-  {
-    category: "开发工具",
-    icon: "🛠️",
-    links: [
-      { name: "GitHub", desc: "代码托管平台", url: "https://github.com", icon: "🐙", color: "#24292f" },
-      { name: "Gitee", desc: "国内代码托管", url: "https://gitee.com", icon: "🥝", color: "#c71d23" },
-      { name: "Stack Overflow", desc: "编程问答", url: "https://stackoverflow.com", icon: "📚", color: "#f48024" },
-      { name: "MDN", desc: "Web 开发文档", url: "https://developer.mozilla.org", icon: "📖", color: "#000000" },
-      { name: "npm", desc: "Node 包管理", url: "https://www.npmjs.com", icon: "📦", color: "#cb3837" }
-    ]
-  },
-  {
-    category: "AI 工具",
-    icon: "🤖",
-    links: [
-      { name: "ChatGPT", desc: "对话式 AI", url: "https://chat.openai.com", icon: "✨", color: "#10a37f" },
-      { name: "DeepSeek", desc: "国产大模型", url: "https://www.deepseek.com", icon: "🐳", color: "#4d6bfe" },
-      { name: "通义千问", desc: "阿里大模型", url: "https://tongyi.aliyun.com", icon: "🧠", color: "#615ced" },
-      { name: "Hugging Face", desc: "AI 模型社区", url: "https://huggingface.co", icon: "🤗", color: "#ffd21e" }
-    ]
-  },
-  {
-    category: "效率",
-    icon: "⚡",
-    links: [
-      { name: "Notion", desc: "笔记与知识库", url: "https://www.notion.so", icon: "📝", color: "#000000" },
-      { name: "腾讯文档", desc: "在线协作文档", url: "https://docs.qq.com", icon: "📄", color: "#2b7fff" },
-      { name: "流程图", desc: "Draw.io 绘图", url: "https://app.diagrams.net", icon: "🔀", color: "#f5a623" },
-      { name: "Remove.bg", desc: "一键抠图", url: "https://www.remove.bg", icon: "🖼️", color: "#5b4bfa" }
-    ]
-  },
-  {
-    category: "我的站点",
-    icon: "🏠",
-    links: [
-      { name: "原博客", desc: "Hexo 博客备份", url: "https://viphzz.github.io", icon: "📰", color: "#6c5ce7" }
-    ]
-  }
-];
+/*
+ * QBING 导航数据配置
+ * 修改业务或新增链接只需编辑此文件，无需改动 HTML / CSS / app.js。
+ *
+ * featured: true  -> 同时显示在首屏下方的“核心业务”大卡片中
+ * category        -> 对应 categories 中的 id
+ * icon            -> bag / sparkles / github / mail / globe / code / grid / user
+ * theme           -> cyan / violet / blue / amber
+ */
+window.QBING_DATA = {
+  categories: [
+    { id: "all", label: "全部" },
+    { id: "business", label: "我的业务" },
+    { id: "personal", label: "个人链接" }
+  ],
+  links: [
+    {
+      id: "shop",
+      featured: true,
+      number: "01",
+      eyebrow: "DIGITAL COMMERCE",
+      category: "business",
+      icon: "bag",
+      theme: "cyan",
+      name: "QBING 发卡网",
+      action: "进入发卡网",
+      description: "数字商品与在线服务选购入口，轻松找到你需要的内容。",
+      url: "https://shop.qbing888.com",
+      domain: "shop.qbing888.com",
+      tags: ["数字商品", "便捷选购", "在线服务"]
+    },
+    {
+      id: "api",
+      featured: true,
+      number: "02",
+      eyebrow: "AI GATEWAY",
+      category: "business",
+      icon: "sparkles",
+      theme: "violet",
+      name: "QBING AI 中转站",
+      action: "进入 AI 中转站",
+      description: "面向开发者与 AI 应用的接口中转服务，让创意与模型能力轻松连接。",
+      url: "https://api.qbing888.com",
+      domain: "api.qbing888.com",
+      tags: ["AI 接口", "开发者服务", "API 接入"]
+    },
+    {
+      id: "github",
+      featured: false,
+      category: "personal",
+      icon: "github",
+      theme: "blue",
+      name: "GitHub",
+      description: "查看我的代码、项目与持续更新的技术足迹。",
+      url: "https://github.com/viphzz",
+      domain: "github.com/viphzz",
+      tags: ["代码", "项目"]
+    },
+    {
+      id: "mail",
+      featured: false,
+      category: "personal",
+      icon: "mail",
+      theme: "amber",
+      name: "电子邮箱",
+      description: "有想法、合作或问题，欢迎写信与我联系。",
+      url: "mailto:viphzz07@163.com",
+      domain: "viphzz07@163.com",
+      tags: ["联系", "合作"]
+    }
+  ]
+};
