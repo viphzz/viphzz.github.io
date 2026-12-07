@@ -452,7 +452,7 @@ html[data-theme="light"] .theme-icon--moon {
 
 .gradient-text {
   display: inline-block;
-  min-width: 4.5em;
+  min-width: 4em;
   padding-right: 0.06em;
   background: linear-gradient(105deg, var(--cyan) 5%, var(--blue) 48%, var(--violet) 92%);
   -webkit-background-clip: text;

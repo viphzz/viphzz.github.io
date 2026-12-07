@@ -365,38 +365,20 @@
 
   function initTypedText() {
     const element = document.getElementById("typedWord");
-    if (reducedMotion.matches) return;
+    if (!element || reducedMotion.matches) return;
 
-    const words = ["数字好物。", "AI 创造力。", "更多可能。"];
-    let wordIndex = 0;
-    let characterIndex = words[0].length;
-    let deleting = true;
+    // 主标题固定为「封狼居胥」，保留一次入场打字效果，之后不再轮播。
+    const title = "封狼居胥";
+    let characterIndex = 0;
+    element.textContent = "";
 
     function type() {
-      const word = words[wordIndex];
-      let delay = deleting ? 65 : 115;
-
-      if (deleting) {
-        characterIndex -= 1;
-      } else {
-        characterIndex += 1;
-      }
-
-      element.textContent = word.slice(0, characterIndex);
-
-      if (!deleting && characterIndex === word.length) {
-        deleting = true;
-        delay = 1900;
-      } else if (deleting && characterIndex === 0) {
-        deleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        delay = 320;
-      }
-
-      window.setTimeout(type, delay);
+      characterIndex += 1;
+      element.textContent = title.slice(0, characterIndex);
+      if (characterIndex < title.length) window.setTimeout(type, 145);
     }
 
-    window.setTimeout(type, 1800);
+    window.setTimeout(type, 260);
   }
 
   function initScrollUI() {
