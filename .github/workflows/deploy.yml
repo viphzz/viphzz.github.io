@@ -2,7 +2,7 @@ name: Deploy Navigation Page
 
 on:
   push:
-    branches: [main]
+    branches: [main, optimize]
   workflow_dispatch:
 
 permissions:

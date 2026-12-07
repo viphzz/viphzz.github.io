@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="links.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="snake.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -104,6 +105,7 @@
       <nav class="desktop-nav" aria-label="主导航">
         <a href="#services">我的业务</a>
         <a href="#navigation">快速导航</a>
+        <a href="#playground">摸鱼角</a>
         <a href="#contact">联系我</a>
       </nav>
 
@@ -232,12 +234,48 @@
         </div>
       </section>
 
+      <section class="section playground-section" id="playground" aria-labelledby="playgroundTitle">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker"><span>03</span> / LITTLE PLAYGROUND</p>
+            <h2 id="playgroundTitle">休息一下，<span>看它自己玩。</span></h2>
+          </div>
+          <p>一条不用管的贪吃蛇，<br>在主页里安静地觅食、长大、重开。</p>
+        </div>
+
+        <div class="playground-panel reveal">
+          <div class="playground-copy">
+            <span class="playground-badge"><i></i> AUTO / DEMO MODE</span>
+            <span class="playground-snake" aria-hidden="true">🐍</span>
+            <h3>SNAKE<span>.exe</span></h3>
+            <p>它会自己追着光点跑，偶尔撞墙，然后从头再来。纯粹给页面添点动静，不用你动手。</p>
+            <dl class="playground-meta">
+              <div><dt>SCORE</dt><dd id="snakeScore">00</dd></div>
+              <div><dt>BEST</dt><dd id="snakeBest">00</dd></div>
+              <div><dt>STATE</dt><dd id="snakeStatus">RUNNING</dd></div>
+            </dl>
+            <div class="playground-legend">
+              <span class="playground-snake-mini" aria-hidden="true">🐍</span>
+              <span><i class="legend-dot legend-dot--head"></i> 蛇头</span>
+              <span><i class="legend-dot legend-dot--body"></i> 蛇身</span>
+              <span><i class="legend-dot legend-dot--food"></i> 光点</span>
+            </div>
+          </div>
+
+          <div class="snake-screen">
+            <span class="snake-screen-label">QBING / ARCADE · 01</span>
+            <canvas id="snakeCanvas" width="400" height="400" role="img" aria-label="自动运行的贪吃蛇装饰动画"></canvas>
+            <span class="snake-screen-footer"><i></i> NO INPUT REQUIRED</span>
+          </div>
+        </div>
+      </section>
+
       <section class="contact-section reveal" id="contact" aria-labelledby="contactTitle">
         <div class="contact-decoration" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
         <div class="contact-copy">
-          <p class="section-kicker"><span>03</span> / SAY HELLO</p>
+          <p class="section-kicker"><span>04</span> / SAY HELLO</p>
           <h2 id="contactTitle">有想法？<br><span>来聊聊。</span></h2>
           <p>关于项目、合作，或只是一个新奇的想法，<br>都欢迎通过下面的方式找到我。</p>
         </div>
